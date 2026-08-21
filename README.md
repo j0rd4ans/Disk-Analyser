@@ -45,6 +45,26 @@ powershell -ExecutionPolicy Bypass -File .\Analyse-Disque.ps1
 
 Par défaut, tous les disques locaux fixes sont analysés et le rapport `rapport-disque.html` est déposé sur le Bureau, puis ouvert automatiquement.
 
+### Version « live » : suppression en un clic
+
+`Analyse-Disque.ps1` produit un rapport autonome, consultable même après fermeture de PowerShell — mais la suppression y passe par une commande à coller, un navigateur n'ayant pas accès au disque.
+
+`Analyse-Disque-Live.ps1` lève cette contrainte : le script reste ouvert et sert le rapport sur `127.0.0.1`, donc **le bouton Supprimer agit immédiatement**, avec l'espace libéré affiché aussitôt et un bouton *Réanalyser* pour rafraîchir les chiffres.
+
+```powershell
+irm https://raw.githubusercontent.com/j0rd4ans/Disk-Analyser/main/Analyse-Disque-Live.ps1 -OutFile Analyse-Disque-Live.ps1
+powershell -ExecutionPolicy Bypass -File .\Analyse-Disque-Live.ps1
+```
+
+Le rapport s'ouvre dans le navigateur. **Garde la fenêtre PowerShell ouverte** pendant l'utilisation ; `Ctrl+C` arrête le serveur. Le serveur n'écoute que sur la boucle locale et exige un jeton régénéré à chaque lancement.
+
+| | `Analyse-Disque.ps1` | `Analyse-Disque-Live.ps1` |
+|---|---|---|
+| Rapport | fichier HTML autonome, conservable | servi tant que le script tourne |
+| Suppression | commande à coller dans PowerShell | immédiate depuis le rapport |
+| Fenêtre PowerShell | fermable après l'analyse | doit rester ouverte |
+| Réanalyse | relancer le script | bouton dans le rapport |
+
 ---
 
 ## Android (Termux)
